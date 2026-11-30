@@ -13,7 +13,7 @@
 <urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:schema> a sys:DataModel, owl:Ontology ; rdfs:label "chamber of commerce" .
 model:Business a owl:Class ; rdfs:label "Business" ; rdfs:comment "A member company profile within the chamber of commerce directory." .
 model:BusinessProfileVersion a owl:Class ; rdfs:label "Business Profile Version" ; rdfs:comment "A specific version of a business or organization profile containing contact, membership and approval information." ; designer:colorId "#B84D11" ; card:icon "businessplan" .
-model:ContentEntry a owl:Class ; rdfs:label "Content Entry updates" ; rdfs:comment "A piece of content identified by an ID with optional slug generation and timestamps." ; rdfs:subClassOf model:EntityRecord .
+model:ContentEntry a owl:Class ; rdfs:label "Content Entry updated again" ; rdfs:comment "A piece of content identified by an ID with optional slug generation and timestamps." ; rdfs:subClassOf model:EntityRecord .
 model:EntityRecord a owl:Class ; rdfs:label "Entity Record" ; rdfs:comment "A generic record representing an entity in the database." .
 model:SubscriptionTier a owl:Class ; rdfs:label "Subscription Tier" ; rdfs:comment "A subscription tier offered by the chamber of commerce with pricing and display options." .
 model:activeStatus a owl:DatatypeProperty ; rdfs:label "active status" ; so:domainIncludes model:SubscriptionTier ; so:rangeIncludes xsd:boolean .
@@ -58,6 +58,6 @@ model:updatedAt a owl:DatatypeProperty ; rdfs:label "updated at" ; so:domainIncl
 model:updatedTimestamp a owl:DatatypeProperty ; rdfs:label "updated timestamp" ; so:domainIncludes model:EntityRecord ; so:rangeIncludes xsd:dateTime .
 model:websiteUrl a owl:DatatypeProperty ; rdfs:label "website url" ; so:domainIncludes model:Business, model:BusinessProfileVersion ; so:rangeIncludes xsd:string .
 model:zipCode a owl:DatatypeProperty ; rdfs:label "zip code" ; so:domainIncludes model:Business, model:BusinessProfileVersion ; so:rangeIncludes xsd:string .
+model:asdasdsadf a owl:ObjectProperty ; rdfs:label "asdasdsadf" ; so:domainIncludes model:ContentEntry ; so:rangeIncludes model:SubscriptionTier .
 model:belongsToBusiness a owl:ObjectProperty ; rdfs:label "belongs to business" ; so:domainIncludes model:BusinessProfileVersion ; so:rangeIncludes model:Business .
 model:ownedByBusiness a owl:ObjectProperty ; rdfs:label "owned by business" ; so:domainIncludes model:BusinessProfileVersion ; so:rangeIncludes model:Business .
-model:asdasdsadf a owl:ObjectProperty ; rdfs:label "asdasdsadf" ; so:domainIncludes model:ContentEntry ; so:rangeIncludes model:SubscriptionTier .

@@ -1,0 +1,32 @@
+# Dataset: membership_tiers_tiers
+PREFIX model: <urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:schema:mapping:bf3345d3-16d8-4829-83fa-14aaa567c15f:SubscriptionTier>
+FROM SQL {
+  SELECT "_parent_id" AS c1, "id" AS c2, "slug" AS c3, "annual_price" AS c4, "active" AS c5, "display_badge" AS c6, "sort_order" AS c7, "slug" AS l
+  FROM "public"."membership_tiers_tiers"
+}
+TO {
+  ?subject a model:SubscriptionTier .
+  ?subject rdfs:label ?label .
+  ?subject model:tierIdentifier ?a0 .
+  ?subject model:tierSlug ?a1 .
+  ?subject model:annualPrice ?a2 .
+  ?subject model:activeStatus ?a3 .
+  ?subject model:badgeDisplayFlag ?a4 .
+  ?subject model:sortOrder ?a5 .
+  ?subject model:parentId ?a6 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:data:SubscriptionTier:{c2}") AS ?subject)  # columns: ["id"]
+  BIND(xsd:string(?l) AS ?label)  # columns: ["slug"]
+  BIND(xsd:string(?c2) AS ?a0)  # column: "id"
+  BIND(xsd:string(?c3) AS ?a1)  # column: "slug"
+  BIND(xsd:integer(?c4) AS ?a2)  # column: "annual_price"
+  BIND(xsd:boolean(?c5) AS ?a3)  # column: "active"
+  BIND(xsd:boolean(?c6) AS ?a4)  # column: "display_badge"
+  BIND(xsd:integer(?c7) AS ?a5)  # column: "sort_order"
+  BIND(xsd:integer(?c1) AS ?a6)  # column: "_parent_id"
+}
