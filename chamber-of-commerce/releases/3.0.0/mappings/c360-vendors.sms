@@ -1,0 +1,23 @@
+# Dataset: c360_vendors
+PREFIX model: <urn:scp:kb:db8ada7f-5d5f-4666-aae6-ad6c8b66c6dd:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:db8ada7f-5d5f-4666-aae6-ad6c8b66c6dd:schema:mapping:a0eee54c-112c-4ef8-8d06-124ac87ea72e:Vendor>
+FROM CSV {}
+TO {
+  ?subject a model:Vendor .
+  ?subject rdfs:label ?label .
+  ?subject model:vendorId ?a0 .
+  ?subject model:vendorName ?a1 .
+  ?subject model:industrySector ?a2 .
+  ?subject model:homepageUrl ?a3 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:db8ada7f-5d5f-4666-aae6-ad6c8b66c6dd:data:Vendor:{vendor_id}") AS ?subject)  # columns: ["vendor_id"]
+  BIND(CONCAT(?name) AS ?label)  # columns: ["name"]
+  BIND(xsd:integer(?vendor_id) AS ?a0)  # column: "vendor_id"
+  BIND(xsd:string(?name) AS ?a1)  # column: "name"
+  BIND(xsd:string(?industry) AS ?a2)  # column: "industry"
+  BIND(xsd:string(?homepage) AS ?a3)  # column: "homepage"
+}

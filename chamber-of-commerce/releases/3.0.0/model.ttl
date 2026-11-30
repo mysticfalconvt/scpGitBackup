@@ -1,0 +1,18 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sys: <http://system.stardog.com/> .
+@prefix so: <https://schema.org/> .
+@prefix kits: <urn:stardog:modules:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix designer: <tag:stardog:designer:> .
+@prefix card: <https://schemas.stardog.com/card#> .
+@prefix model: <urn:scp:kb:db8ada7f-5d5f-4666-aae6-ad6c8b66c6dd:schema:> .
+
+<urn:scp:kb:db8ada7f-5d5f-4666-aae6-ad6c8b66c6dd:schema> a sys:DataModel, owl:Ontology ; rdfs:label "chamber-of-commerce" .
+model:Vendor a owl:Class ; rdfs:label "Vendor renamed" ; rdfs:comment "A business that supplies goods or services and is listed in the chamber of commerce directory." .
+model:homepageUrl a owl:DatatypeProperty ; rdfs:label "homepage url" ; so:domainIncludes model:Vendor ; so:rangeIncludes xsd:string .
+model:industrySector a owl:DatatypeProperty ; rdfs:label "industry sector" ; so:domainIncludes model:Vendor ; so:rangeIncludes xsd:string .
+model:vendorId a owl:DatatypeProperty ; rdfs:label "vendor id" ; so:domainIncludes model:Vendor ; so:rangeIncludes xsd:integer .
+model:vendorName a owl:DatatypeProperty ; rdfs:label "vendor name" ; so:domainIncludes model:Vendor ; so:rangeIncludes xsd:string .
