@@ -1,0 +1,11 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sys: <http://system.stardog.com/> .
+@prefix so: <https://schema.org/> .
+@prefix kits: <urn:stardog:modules:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix designer: <tag:stardog:designer:> .
+@prefix card: <https://schemas.stardog.com/card#> .
+

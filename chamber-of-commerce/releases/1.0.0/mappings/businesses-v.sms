@@ -1,0 +1,76 @@
+# Dataset: _businesses_v
+PREFIX model: <urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:schema:mapping:4e807fe8-3498-48b6-92a9-2d9533c2d306:BusinessProfileVersion>
+FROM SQL {
+  SELECT "id" AS c0, "parent_id" AS c1, "version_name" AS c2, "version_owner_id" AS c3, "version_logo_id" AS c4, "version_cover_image_id" AS c5, "version_address" AS c6, "version_city" AS c7, "version_state" AS c8, "version_zip_code" AS c9, "version_coordinates_latitude" AS c10, "version_coordinates_longitude" AS c11, "version_phone" AS c12, "version_email" AS c13, "version_website" AS c14, "version_member_since" AS c15, "version_membership_expires" AS c16, "version_membership_tier" AS c17, "version_featured" AS c18, "version_membership_status" AS c19, "version_payment_status" AS c20, "version_approval_status" AS c21, "version_rejection_reason" AS c25, "version_slug" AS c26, "version_updated_at" AS c27, "version_created_at" AS c28, "version__status" AS c29, "snapshot" AS c32, "published_locale" AS c33, "latest" AS c34, "version_name" AS l
+  FROM "public"."_businesses_v"
+}
+TO {
+  ?subject a model:BusinessProfileVersion .
+  ?subject rdfs:label ?label .
+  ?subject model:profileName ?a0 .
+  ?subject model:logoId ?a1 .
+  ?subject model:coverImageId ?a2 .
+  ?subject model:address ?a3 .
+  ?subject model:city ?a4 .
+  ?subject model:state ?a5 .
+  ?subject model:zipCode ?a6 .
+  ?subject model:coordinatesLatitude ?a7 .
+  ?subject model:coordinatesLongitude ?a8 .
+  ?subject model:phoneNumber ?a9 .
+  ?subject model:emailAddress ?a10 .
+  ?subject model:websiteUrl ?a11 .
+  ?subject model:memberSince ?a12 .
+  ?subject model:membershipExpires ?a13 .
+  ?subject model:membershipTier ?a14 .
+  ?subject model:featuredFlag ?a15 .
+  ?subject model:membershipStatus ?a16 .
+  ?subject model:paymentStatus ?a17 .
+  ?subject model:approvalStatus ?a18 .
+  ?subject model:rejectionReason ?a19 .
+  ?subject model:slug ?a20 .
+  ?subject model:profileUpdatedAt ?a21 .
+  ?subject model:profileCreatedAt ?a22 .
+  ?subject model:status ?a23 .
+  ?subject model:snapshotFlag ?a24 .
+  ?subject model:publishedLocale ?a25 .
+  ?subject model:latestFlag ?a26 .
+  ?subject model:belongsToBusiness ?r0 .
+  ?subject model:ownedByBusiness ?r1 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:data:BusinessProfileVersion:{c0}") AS ?subject)  # columns: ["id"]
+  BIND(xsd:string(?l) AS ?label)  # columns: ["version_name"]
+  BIND(xsd:string(?c2) AS ?a0)  # column: "version_name"
+  BIND(xsd:integer(?c4) AS ?a1)  # column: "version_logo_id"
+  BIND(xsd:integer(?c5) AS ?a2)  # column: "version_cover_image_id"
+  BIND(xsd:string(?c6) AS ?a3)  # column: "version_address"
+  BIND(xsd:string(?c7) AS ?a4)  # column: "version_city"
+  BIND(xsd:string(?c8) AS ?a5)  # column: "version_state"
+  BIND(xsd:string(?c9) AS ?a6)  # column: "version_zip_code"
+  BIND(xsd:integer(?c10) AS ?a7)  # column: "version_coordinates_latitude"
+  BIND(xsd:integer(?c11) AS ?a8)  # column: "version_coordinates_longitude"
+  BIND(xsd:string(?c12) AS ?a9)  # column: "version_phone"
+  BIND(xsd:string(?c13) AS ?a10)  # column: "version_email"
+  BIND(xsd:string(?c14) AS ?a11)  # column: "version_website"
+  BIND(xsd:dateTime(?c15) AS ?a12)  # column: "version_member_since"
+  BIND(xsd:dateTime(?c16) AS ?a13)  # column: "version_membership_expires"
+  BIND(xsd:string(?c17) AS ?a14)  # column: "version_membership_tier"
+  BIND(xsd:boolean(?c18) AS ?a15)  # column: "version_featured"
+  BIND(xsd:string(?c19) AS ?a16)  # column: "version_membership_status"
+  BIND(xsd:string(?c20) AS ?a17)  # column: "version_payment_status"
+  BIND(xsd:string(?c21) AS ?a18)  # column: "version_approval_status"
+  BIND(xsd:string(?c25) AS ?a19)  # column: "version_rejection_reason"
+  BIND(xsd:string(?c26) AS ?a20)  # column: "version_slug"
+  BIND(xsd:dateTime(?c27) AS ?a21)  # column: "version_updated_at"
+  BIND(xsd:dateTime(?c28) AS ?a22)  # column: "version_created_at"
+  BIND(xsd:string(?c29) AS ?a23)  # column: "version__status"
+  BIND(xsd:boolean(?c32) AS ?a24)  # column: "snapshot"
+  BIND(xsd:string(?c33) AS ?a25)  # column: "published_locale"
+  BIND(xsd:boolean(?c34) AS ?a26)  # column: "latest"
+  BIND(TEMPLATE("urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:data:Business:{c1}") AS ?r0)  # columns: ["parent_id"]
+  BIND(TEMPLATE("urn:scp:kb:434a3598-b84d-4914-82bb-d5cd31327458:data:Business:{c3}") AS ?r1)  # columns: ["version_owner_id"]
+}
