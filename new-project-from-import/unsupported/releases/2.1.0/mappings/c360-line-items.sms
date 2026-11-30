@@ -1,0 +1,23 @@
+# Dataset: c360_line_items
+PREFIX model: <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:mapping:2d3d6f25-c42a-4419-886d-b3ca69932ed2:OrderLineItem>
+FROM CSV {}
+TO {
+  ?subject a model:OrderLineItem .
+  ?subject model:quantity ?a0 .
+  ?subject model:unitPrice ?a1 .
+  ?subject model:totalPrice ?a2 .
+  ?subject model:belongsToOrder ?r0 .
+  ?subject model:refersToProduct ?r1 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:OrderLineItem:{line_item_id}") AS ?subject)  # columns: ["line_item_id"]
+  BIND(xsd:integer(?quantity) AS ?a0)  # column: "quantity"
+  BIND(xsd:decimal(?unit_price) AS ?a1)  # column: "unit_price"
+  BIND(xsd:decimal(?total_price) AS ?a2)  # column: "total_price"
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Order:{order_id}") AS ?r0)  # columns: ["order_id"]
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Product:{product_id}") AS ?r1)  # columns: ["product_id"]
+}

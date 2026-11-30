@@ -1,0 +1,26 @@
+# Dataset: c360_products
+PREFIX model: <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:mapping:8754a4a3-8708-4785-8cfa-342270fced58:Product>
+FROM CSV {}
+TO {
+  ?subject a model:Product .
+  ?subject model:suppliedBy ?r0 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Product:{product_id}") AS ?subject)  # columns: ["product_id"]
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Vendor:{vendor_id}") AS ?r0)  # columns: ["vendor_id"]
+}
+
+;
+
+MAPPING <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:mapping:8754a4a3-8708-4785-8cfa-342270fced58:Vendor>
+FROM CSV {}
+TO {
+  ?subject a model:Vendor .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Vendor:{vendor_id}") AS ?subject)  # columns: ["vendor_id"]
+}

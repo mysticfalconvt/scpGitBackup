@@ -1,0 +1,23 @@
+# Dataset: c360_addresses
+PREFIX model: <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:mapping:5e89d7e1-9dfb-4a7e-ba99-5d1ebe997590:Address>
+FROM CSV {}
+TO {
+  ?subject a model:Address .
+  ?subject rdfs:label ?label .
+  ?subject model:street ?a0 .
+  ?subject model:city ?a1 .
+  ?subject model:state ?a2 .
+  ?subject model:zip ?a3 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Address:{address_id}") AS ?subject)  # columns: ["address_id"]
+  BIND(CONCAT(?street) AS ?label)  # columns: ["street"]
+  BIND(xsd:string(?street) AS ?a0)  # column: "street"
+  BIND(xsd:string(?city) AS ?a1)  # column: "city"
+  BIND(xsd:string(?state) AS ?a2)  # column: "state"
+  BIND(xsd:integer(?zip) AS ?a3)  # column: "zip"
+}
