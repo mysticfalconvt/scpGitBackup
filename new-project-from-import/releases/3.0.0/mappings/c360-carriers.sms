@@ -1,0 +1,17 @@
+# Dataset: c360_carriers
+PREFIX model: <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:mapping:1ef27b24-6a93-40e1-a25e-fc2fd9662199:Carrier>
+FROM CSV {}
+TO {
+  ?subject a model:Carrier .
+  ?subject rdfs:label ?label .
+  ?subject model:carrierName ?a0 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Carrier:{carrier_id}") AS ?subject)  # columns: ["carrier_id"]
+  BIND(CONCAT(?name) AS ?label)  # columns: ["name"]
+  BIND(xsd:string(?name) AS ?a0)  # column: "name"
+}

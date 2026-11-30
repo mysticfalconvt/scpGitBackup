@@ -18,7 +18,7 @@ model:Category a owl:Class ; rdfs:label "Category" ; rdfs:comment "A product cla
 model:Customer a owl:Class ; rdfs:label "Customer" ; rdfs:comment "A person who purchases goods or services and is recorded in the system." .
 model:CustomerPaymentCard a owl:Class ; rdfs:label "Customer Payment Card" ; rdfs:comment "A payment card linked to a specific customer." .
 model:Order a owl:Class ; rdfs:label "Order" ; rdfs:comment "A single purchase linking a customer, payment card, and optional rewards account." .
-model:OrderLineItem a owl:Class ; rdfs:label "Order Line Item" ; rdfs:comment "A single product entry within a specific order." ; designer:colorId "#F1B23B" ; card:icon "bi-android2" .
+model:OrderLineItem a owl:Class ; rdfs:label "renamed Order Line Item" ; rdfs:comment "A single product entry within a specific order." ; designer:colorId "#F1B23B" ; card:icon "bi-android2" .
 model:Product a owl:Class ; rdfs:label "Product" ; rdfs:comment "A distinct product listing that can be sold." .
 model:RewardsAccount a owl:Class ; rdfs:label "Rewards Account" ; rdfs:comment "A loyalty account opened by a customer for earning rewards." .
 model:ShipmentRecord a owl:Class ; rdfs:label "Shipment Record" ; rdfs:comment "A record that links an order to its carrier and contains shipping details." ; rdfs:subClassOf model:Asdf .
