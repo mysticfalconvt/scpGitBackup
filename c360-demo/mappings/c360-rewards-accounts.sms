@@ -1,0 +1,21 @@
+# Dataset: c360_rewards_accounts
+PREFIX model: <urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:schema:mapping:6fc63759-7a95-4cf1-959c-8b00e1c120f6:RewardsAccount>
+FROM CSV {}
+TO {
+  ?subject a model:RewardsAccount .
+  ?subject rdfs:label ?label .
+  ?subject model:accountNumber ?a0 .
+  ?subject model:openedDate ?a1 .
+  ?subject model:belongsToCustomer ?r0 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:data:RewardsAccount:{rewards_account_id}") AS ?subject)  # columns: ["rewards_account_id"]
+  BIND(CONCAT(?account_number) AS ?label)  # columns: ["account_number"]
+  BIND(xsd:string(?account_number) AS ?a0)  # column: "account_number"
+  BIND(xsd:date(?opened) AS ?a1)  # column: "opened"
+  BIND(TEMPLATE("urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:data:Customer:{customer_id}") AS ?r0)  # columns: ["customer_id"]
+}

@@ -1,0 +1,27 @@
+# Dataset: c360_customers
+PREFIX model: <urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:schema:mapping:5953d1a1-4222-4dd5-96fc-18ae76408270:Customer>
+FROM CSV {}
+TO {
+  ?subject a model:Customer .
+  ?subject rdfs:label ?label .
+  ?subject model:customerFirstName ?a0 .
+  ?subject model:customerLastName ?a1 .
+  ?subject model:customerEmailAddress ?a2 .
+  ?subject model:customerPhoneNumber ?a3 .
+  ?subject model:customerPictureUrl ?a4 .
+  ?subject model:hasAddress ?r0 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:data:Customer:{customer_id}") AS ?subject)  # columns: ["customer_id"]
+  BIND(CONCAT(?first_name, " ", ?last_name) AS ?label)  # columns: ["first_name", "last_name"]
+  BIND(xsd:string(?first_name) AS ?a0)  # column: "first_name"
+  BIND(xsd:string(?last_name) AS ?a1)  # column: "last_name"
+  BIND(xsd:string(?email) AS ?a2)  # column: "email"
+  BIND(xsd:string(?phone) AS ?a3)  # column: "phone"
+  BIND(xsd:string(?picture) AS ?a4)  # column: "picture"
+  BIND(TEMPLATE("urn:scp:kb:4b086e25-2581-4f7c-9dbb-a90d445f7665:data:Address:{address_id}") AS ?r0)  # columns: ["address_id"]
+}
