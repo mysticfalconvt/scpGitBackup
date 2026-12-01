@@ -1,0 +1,70 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sys: <http://system.stardog.com/> .
+@prefix so: <https://schema.org/> .
+@prefix kits: <urn:stardog:modules:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix designer: <tag:stardog:designer:> .
+@prefix card: <https://schemas.stardog.com/card#> .
+@prefix model: <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:> .
+
+<urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema> a sys:DataModel, owl:Ontology ; rdfs:label "C360 Demo" ; rdfs:comment "A customer 360" .
+model:Address a owl:Class ; rdfs:label "Address" ; rdfs:comment "A physical mailing location with street, city, state, and zip code." .
+model:Asdf a owl:Class ; rdfs:label "asdf" ; rdfs:comment "asdf" ; rdfs:subClassOf model:Category ; skos:altLabel "sdfasdfasdf" ; designer:colorId "#275D09" ; card:icon "bi-alarm" .
+model:Carrier a owl:Class ; rdfs:label "Carrier" ; rdfs:comment "A shipping carrier that transports orders." .
+model:Category a owl:Class ; rdfs:label "Category" ; rdfs:comment "A product classification that may have a hierarchical parent." .
+model:Customer a owl:Class ; rdfs:label "Customer" ; rdfs:comment "A person who purchases goods or services and is recorded in the system." .
+model:CustomerPaymentCard a owl:Class ; rdfs:label "Customer Payment Card" ; rdfs:comment "A payment card linked to a specific customer." .
+model:Order a owl:Class ; rdfs:label "Order" ; rdfs:comment "A single purchase linking a customer, payment card, and optional rewards account." .
+model:OrderLineItem a owl:Class ; rdfs:label "Order Line Item new name" ; rdfs:comment "A single product entry within a specific order." ; designer:colorId "#F1B23B" ; card:icon "bi-newspaper" .
+model:Product a owl:Class ; rdfs:label "Product" ; rdfs:comment "A distinct product listing that can be sold." .
+model:RewardsAccount a owl:Class ; rdfs:label "Rewards Account" ; rdfs:comment "A loyalty account opened by a customer for earning rewards." .
+model:ShipmentRecord a owl:Class ; rdfs:label "Shipment Record" ; rdfs:comment "A record that links an order to its carrier and contains shipping details." ; rdfs:subClassOf model:Asdf .
+model:Vendor a owl:Class ; rdfs:label "Vendor" ; rdfs:comment "A company that supplies products or services to the business." .
+model:accountNumber a owl:DatatypeProperty ; rdfs:label "account number" ; so:domainIncludes model:RewardsAccount ; so:rangeIncludes xsd:string .
+model:arrivalDate a owl:DatatypeProperty ; rdfs:label "arrival date" ; so:domainIncludes model:ShipmentRecord ; so:rangeIncludes xsd:date .
+model:brand a owl:DatatypeProperty ; rdfs:label "brand" ; so:domainIncludes model:Product ; so:rangeIncludes xsd:string .
+model:cardNumber a owl:DatatypeProperty ; rdfs:label "card number" ; so:domainIncludes model:CustomerPaymentCard ; so:rangeIncludes xsd:integer .
+model:cardType a owl:DatatypeProperty ; rdfs:label "card type" ; so:domainIncludes model:CustomerPaymentCard ; so:rangeIncludes xsd:string .
+model:carrierName a owl:DatatypeProperty ; rdfs:label "carrier name" ; so:domainIncludes model:Carrier ; so:rangeIncludes xsd:string .
+model:categoryDescription a owl:DatatypeProperty ; rdfs:label "category description" ; so:domainIncludes model:Category ; so:rangeIncludes xsd:string .
+model:categoryName a owl:DatatypeProperty ; rdfs:label "category name" ; so:domainIncludes model:Category ; so:rangeIncludes xsd:string .
+model:city a owl:DatatypeProperty ; rdfs:label "city" ; so:domainIncludes model:Address ; so:rangeIncludes xsd:string .
+model:customerEmailAddress a owl:DatatypeProperty ; rdfs:label "customer email address" ; so:domainIncludes model:Customer ; so:rangeIncludes xsd:string .
+model:customerFirstName a owl:DatatypeProperty ; rdfs:label "customer first name" ; so:domainIncludes model:Customer ; so:rangeIncludes xsd:string .
+model:customerLastName a owl:DatatypeProperty ; rdfs:label "customer last name" ; so:domainIncludes model:Customer ; so:rangeIncludes xsd:string .
+model:customerPhoneNumber a owl:DatatypeProperty ; rdfs:label "customer phone number" ; so:domainIncludes model:Customer ; so:rangeIncludes xsd:string .
+model:customerPictureUrl a owl:DatatypeProperty ; rdfs:label "customer picture url" ; so:domainIncludes model:Customer ; so:rangeIncludes xsd:string .
+model:deliveryMethod a owl:DatatypeProperty ; rdfs:label "delivery method" ; so:domainIncludes model:ShipmentRecord ; so:rangeIncludes xsd:string .
+model:description a owl:DatatypeProperty ; rdfs:label "description" ; so:domainIncludes model:Product ; so:rangeIncludes xsd:string .
+model:homepageUrl a owl:DatatypeProperty ; rdfs:label "homepage url" ; so:domainIncludes model:Vendor ; so:rangeIncludes xsd:string .
+model:industrySector a owl:DatatypeProperty ; rdfs:label "industry sector" ; so:domainIncludes model:Vendor ; so:rangeIncludes xsd:string .
+model:openedDate a owl:DatatypeProperty ; rdfs:label "opened date" ; so:domainIncludes model:RewardsAccount ; so:rangeIncludes xsd:date .
+model:orderDate a owl:DatatypeProperty ; rdfs:label "order date" ; so:domainIncludes model:Order ; so:rangeIncludes xsd:date .
+model:price a owl:DatatypeProperty ; rdfs:label "price" ; so:domainIncludes model:Product ; so:rangeIncludes xsd:decimal .
+model:productName a owl:DatatypeProperty ; rdfs:label "product name" ; so:domainIncludes model:Product ; so:rangeIncludes xsd:string .
+model:promisedDate a owl:DatatypeProperty ; rdfs:label "promised date" ; so:domainIncludes model:ShipmentRecord ; so:rangeIncludes xsd:date .
+model:quantity a owl:DatatypeProperty ; rdfs:label "quantity" ; so:domainIncludes model:OrderLineItem ; so:rangeIncludes xsd:integer .
+model:shipDate a owl:DatatypeProperty ; rdfs:label "ship date" ; so:domainIncludes model:ShipmentRecord ; so:rangeIncludes xsd:date .
+model:shippingMethod a owl:DatatypeProperty ; rdfs:label "shipping method" ; so:domainIncludes model:ShipmentRecord ; so:rangeIncludes xsd:string .
+model:state a owl:DatatypeProperty ; rdfs:label "state" ; so:domainIncludes model:Address ; so:rangeIncludes xsd:string .
+model:street a owl:DatatypeProperty ; rdfs:label "street" ; so:domainIncludes model:Address ; so:rangeIncludes xsd:string .
+model:totalPrice a owl:DatatypeProperty ; rdfs:label "total price" ; so:domainIncludes model:OrderLineItem ; so:rangeIncludes xsd:decimal .
+model:trackingNumber a owl:DatatypeProperty ; rdfs:label "tracking number" ; so:domainIncludes model:ShipmentRecord ; so:rangeIncludes xsd:string .
+model:unitPrice a owl:DatatypeProperty ; rdfs:label "unit price" ; so:domainIncludes model:OrderLineItem ; so:rangeIncludes xsd:decimal .
+model:vendorName a owl:DatatypeProperty ; rdfs:label "vendor name" ; so:domainIncludes model:Vendor ; so:rangeIncludes xsd:string .
+model:zip a owl:DatatypeProperty ; rdfs:label "zip" ; so:domainIncludes model:Address ; so:rangeIncludes xsd:integer .
+model:asd a owl:ObjectProperty ; rdfs:label "asd" ; rdfs:comment "asd" ; so:domainIncludes model:Asdf, model:Category ; so:rangeIncludes model:Category .
+model:associatedWithRewardsAccount a owl:ObjectProperty ; rdfs:label "associated with rewards account" ; so:domainIncludes model:Order ; so:rangeIncludes model:RewardsAccount .
+model:belongsToCategory a owl:ObjectProperty ; rdfs:label "belongs to category" ; so:domainIncludes model:Product ; so:rangeIncludes model:Category .
+model:belongsToCustomer a owl:ObjectProperty ; rdfs:label "belongs to customer" ; so:domainIncludes model:CustomerPaymentCard, model:RewardsAccount ; so:rangeIncludes model:Customer .
+model:belongsToOrder a owl:ObjectProperty ; rdfs:label "belongs to order" ; so:domainIncludes model:OrderLineItem, model:ShipmentRecord ; so:rangeIncludes model:Order .
+model:handledByCarrier a owl:ObjectProperty ; rdfs:label "handled by carrier" ; so:domainIncludes model:ShipmentRecord ; so:rangeIncludes model:Carrier .
+model:hasAddress a owl:ObjectProperty ; rdfs:label "has Address" ; so:domainIncludes model:Customer ; so:rangeIncludes model:Address .
+model:hasCustomerPaymentCard a owl:ObjectProperty ; rdfs:label "has Customer Payment Card" ; so:domainIncludes model:Order ; so:rangeIncludes model:CustomerPaymentCard .
+model:hasParentCategory a owl:ObjectProperty ; rdfs:label "has parent category" ; so:domainIncludes model:Category ; so:rangeIncludes model:Category .
+model:placedByCustomer a owl:ObjectProperty ; rdfs:label "placed by customer" ; so:domainIncludes model:Order ; so:rangeIncludes model:Customer .
+model:refersToProduct a owl:ObjectProperty ; rdfs:label "refers to product" ; so:domainIncludes model:OrderLineItem ; so:rangeIncludes model:Product .
+model:suppliedBy a owl:ObjectProperty ; rdfs:label "supplied by" ; so:domainIncludes model:Product ; so:rangeIncludes model:Vendor .

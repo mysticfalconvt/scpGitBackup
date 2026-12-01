@@ -1,0 +1,25 @@
+# Dataset: c360_product_catalog
+PREFIX model: <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:mapping:fa7aea21-ba4e-4005-9b16-7a052da893c5:Product>
+FROM CSV {}
+TO {
+  ?subject a model:Product .
+  ?subject rdfs:label ?label .
+  ?subject model:productName ?a0 .
+  ?subject model:brand ?a1 .
+  ?subject model:price ?a2 .
+  ?subject model:description ?a3 .
+  ?subject model:belongsToCategory ?r0 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Product:{id}") AS ?subject)  # columns: ["id"]
+  BIND(CONCAT(?name) AS ?label)  # columns: ["name"]
+  BIND(xsd:string(?name) AS ?a0)  # column: "name"
+  BIND(xsd:string(?brand) AS ?a1)  # column: "brand"
+  BIND(xsd:decimal(?price) AS ?a2)  # column: "price"
+  BIND(xsd:string(?description) AS ?a3)  # column: "description"
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Category:{category_id}") AS ?r0)  # columns: ["category_id"]
+}

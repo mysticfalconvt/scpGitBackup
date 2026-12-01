@@ -1,0 +1,21 @@
+# Dataset: c360_category
+PREFIX model: <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:mapping:49447d55-bedd-4b81-915e-e6eca0e8a7a8:Category>
+FROM CSV {}
+TO {
+  ?subject a model:Category .
+  ?subject rdfs:label ?label .
+  ?subject model:categoryName ?a0 .
+  ?subject model:categoryDescription ?a1 .
+  ?subject model:hasParentCategory ?r0 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Category:{category_id}") AS ?subject)  # columns: ["category_id"]
+  BIND(CONCAT(?name) AS ?label)  # columns: ["name"]
+  BIND(xsd:string(?name) AS ?a0)  # column: "name"
+  BIND(xsd:string(?description) AS ?a1)  # column: "description"
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Category:{parent_category_id}") AS ?r0)  # columns: ["parent_category_id"]
+}

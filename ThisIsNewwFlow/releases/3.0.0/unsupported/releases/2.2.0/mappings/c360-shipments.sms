@@ -1,0 +1,31 @@
+# Dataset: c360_shipments
+PREFIX model: <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:schema:mapping:7656daa8-5dbe-40f6-978e-91e509e70d67:ShipmentRecord>
+FROM CSV {}
+TO {
+  ?subject a model:ShipmentRecord .
+  ?subject rdfs:label ?label .
+  ?subject model:shippingMethod ?a0 .
+  ?subject model:deliveryMethod ?a1 .
+  ?subject model:trackingNumber ?a2 .
+  ?subject model:shipDate ?a3 .
+  ?subject model:promisedDate ?a4 .
+  ?subject model:arrivalDate ?a5 .
+  ?subject model:belongsToOrder ?r0 .
+  ?subject model:handledByCarrier ?r1 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:ShipmentRecord:{shipment_id}") AS ?subject)  # columns: ["shipment_id"]
+  BIND(CONCAT(?tracking_number) AS ?label)  # columns: ["tracking_number"]
+  BIND(xsd:string(?shipping_method) AS ?a0)  # column: "shipping_method"
+  BIND(xsd:string(?delivery_method) AS ?a1)  # column: "delivery_method"
+  BIND(xsd:string(?tracking_number) AS ?a2)  # column: "tracking_number"
+  BIND(xsd:date(?ship_date) AS ?a3)  # column: "ship_date"
+  BIND(xsd:date(?promised_date) AS ?a4)  # column: "promised_date"
+  BIND(xsd:date(?arrival_date) AS ?a5)  # column: "arrival_date"
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Order:{order_id}") AS ?r0)  # columns: ["order_id"]
+  BIND(TEMPLATE("urn:scp:kb:40783693-0815-4673-a899-970b0d7057bb:data:Carrier:{carrier_id}") AS ?r1)  # columns: ["carrier_id"]
+}

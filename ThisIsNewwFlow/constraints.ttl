@@ -1,0 +1,24 @@
+@prefix ns1: <tag:stardog:scp:constraint:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:constraint:needs-address-city> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "Needs address city" ;
+    sh:path <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:city> ;
+    sh:severity sh:Warning ;
+    sh:targetClass <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:Address> ;
+    ns1:group "Address" ;
+    ns1:id "needs-address-city" ;
+    ns1:settings "{\"kind\":\"required\",\"class\":\"Address\",\"property\":\"city\"}" .
+
+<urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:constraint:needs-address-state> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "Needs address state" ;
+    sh:path <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:state> ;
+    sh:severity sh:Warning ;
+    sh:targetClass <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:Address> ;
+    ns1:group "Address" ;
+    ns1:id "needs-address-state" ;
+    ns1:settings "{\"kind\":\"required\",\"class\":\"Address\",\"property\":\"state\"}" .
+

@@ -1,0 +1,21 @@
+# Dataset: c360_orders
+PREFIX model: <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:mapping:1e54d150-a9a4-4d95-acc7-d2be4a83b953:Order>
+FROM CSV {}
+TO {
+  ?subject a model:Order .
+  ?subject model:orderDate ?a0 .
+  ?subject model:placedByCustomer ?r0 .
+  ?subject model:associatedWithRewardsAccount ?r1 .
+  ?subject model:hasCustomerPaymentCard ?r2 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Order:{order_id}") AS ?subject)  # columns: ["order_id"]
+  BIND(xsd:date(?order_date) AS ?a0)  # column: "order_date"
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Customer:{customer_id}") AS ?r0)  # columns: ["customer_id"]
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:RewardsAccount:{rewards_account_id}") AS ?r1)  # columns: ["rewards_account_id"]
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:CustomerPaymentCard:{card_id}") AS ?r2)  # columns: ["card_id"]
+}

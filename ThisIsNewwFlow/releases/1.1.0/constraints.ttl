@@ -1,0 +1,16 @@
+@prefix ns1: <tag:stardog:scp:constraint:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:constraint:kjh> a sh:PropertyShape ;
+    sh:description "iljhkl" ;
+    sh:minCount 1 ;
+    sh:name "kjh" ;
+    sh:path rdfs:label ;
+    sh:severity sh:Violation ;
+    sh:targetClass <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:Vendor> ;
+    ns1:group "" ;
+    ns1:id "kjh" ;
+    ns1:settings "{\"kind\":\"count\",\"class\":\"Vendor\",\"property\":\"label\",\"min\":1,\"max\":null}" .
+

@@ -1,0 +1,21 @@
+# Dataset: c360_credit_cards
+PREFIX model: <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING <urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:schema:mapping:87502c54-1ee0-4a38-8c4c-cb2c7d7363ae:CustomerPaymentCard>
+FROM CSV {}
+TO {
+  ?subject a model:CustomerPaymentCard .
+  ?subject rdfs:label ?label .
+  ?subject model:cardNumber ?a0 .
+  ?subject model:cardType ?a1 .
+  ?subject model:belongsToCustomer ?r0 .
+}
+WHERE {
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:CustomerPaymentCard:{card_id}") AS ?subject)  # columns: ["card_id"]
+  BIND(CONCAT(?card_number) AS ?label)  # columns: ["card_number"]
+  BIND(xsd:integer(?card_number) AS ?a0)  # column: "card_number"
+  BIND(xsd:string(?card_type) AS ?a1)  # column: "card_type"
+  BIND(TEMPLATE("urn:scp:kb:39ed1c32-a7fc-4c71-9a60-3c9bf31b069e:data:Customer:{customer_id}") AS ?r0)  # columns: ["customer_id"]
+}
